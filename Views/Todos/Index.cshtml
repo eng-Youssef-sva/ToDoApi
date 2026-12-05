@@ -1,52 +1,59 @@
 @model IEnumerable<ToDoApi.Models.ToDoItem>
 @{
-    ViewData["Title"] = "My ToDo List";
+    ViewData["Title"] = "ToDo List";
+    var items = Model.ToList();
+    var totalCount = items.Count;
+    var completedCount = items.Count(item => item.IsCompleted);
+    var pendingCount = totalCount - completedCount;
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<section class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
-        <h1 class="mb-1">My ToDo List</h1>
-        <p class="text-muted mb-0">Keep track of what you need to get done.</p>
+        <p class="text-primary fw-semibold mb-2">YOUR PERSONAL WORKSPACE</p>
+        <h1 class="mb-2">Make room for focused work.</h1>
+        <p class="text-muted mb-0">One clear place for the things you want to get done.</p>
     </div>
-    <a asp-action="Create" class="btn btn-primary">Add task</a>
-</div>
+    <a asp-action="Create" class="btn btn-primary">+ Add a task</a>
+</section>
 
-@if (!Model.Any())
+<section class="todo-stats" aria-label="Task summary">
+    <div class="todo-stat"><div class="todo-stat-label">All tasks</div><div class="todo-stat-value">@totalCount</div></div>
+    <div class="todo-stat"><div class="todo-stat-label">To do</div><div class="todo-stat-value">@pendingCount</div></div>
+    <div class="todo-stat"><div class="todo-stat-label">Completed</div><div class="todo-stat-value">@completedCount</div></div>
+</section>
+
+@if (items.Count == 0)
 {
-    <div class="alert alert-light border text-center py-5">
-        <h2 class="h5">Your list is empty</h2>
-        <p class="text-muted">Add a task to get started.</p>
-        <a asp-action="Create" class="btn btn-outline-primary">Create your first task</a>
-    </div>
+    <section class="todo-empty">
+        <div class="todo-empty-icon" aria-hidden="true">✓</div>
+        <h2 class="h4 mb-2">A fresh start</h2>
+        <p class="text-muted mb-4">Your list is clear. Add a task when you’re ready to begin.</p>
+        <a asp-action="Create" class="btn btn-primary">Create your first task</a>
+    </section>
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr><th>Task</th><th>Status</th><th>Created</th><th class="text-end">Actions</th></tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        <div class="fw-semibold">@item.Title</div>
-                        @if (!string.IsNullOrWhiteSpace(item.Notes))
-                        {
-                            <div class="small text-muted">@item.Notes</div>
-                        }
-                    </td>
-                    <td><span class="badge @(item.IsCompleted ? "text-bg-success" : "text-bg-secondary")">@(item.IsCompleted ? "Completed" : "Pending")</span></td>
-                    <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
-                    <td class="text-end text-nowrap">
-                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Details</a>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+    <section class="todo-list" aria-label="Tasks">
+        @foreach (var item in items)
+        {
+            <article class="todo-card">
+                <div class="todo-card-main">
+                    <h2 class="todo-card-title @(item.IsCompleted ? "is-complete" : "")">@item.Title</h2>
+                    @if (!string.IsNullOrWhiteSpace(item.Notes))
+                    {
+                        <p class="todo-card-notes">@item.Notes</p>
+                    }
+                    <div class="todo-card-meta">
+                        <span class="todo-status @(item.IsCompleted ? "completed" : "pending")">@(item.IsCompleted ? "Completed" : "To do")</span>
+                        <span>Added @item.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</span>
+                    </div>
+                </div>
+                <div class="todo-actions" aria-label="Actions for @item.Title">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-light">View</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Delete</a>
+                </div>
+            </article>
+        }
+    </section>
 }

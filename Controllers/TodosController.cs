@@ -7,6 +7,9 @@ namespace ToDoApi.Controllers;
 
 public class TodosController(ApplicationDbContext dbContext) : Controller
 {
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error() => View();
+
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
         var items = await dbContext.ToDoItems
@@ -37,6 +40,12 @@ public class TodosController(ApplicationDbContext dbContext) : Controller
     {
         if (!ModelState.IsValid)
         {
+            return View(request);
+        }
+
+        if (string.IsNullOrWhiteSpace(request.Title))
+        {
+            ModelState.AddModelError(nameof(request.Title), "Enter a task title.");
             return View(request);
         }
 
@@ -84,6 +93,12 @@ public class TodosController(ApplicationDbContext dbContext) : Controller
             return View(request);
         }
 
+        if (string.IsNullOrWhiteSpace(request.Title))
+        {
+            ModelState.AddModelError(nameof(request.Title), "Enter a task title.");
+            return View(request);
+        }
+
         var item = await dbContext.ToDoItems.FindAsync([id], cancellationToken);
         if (item is null)
         {
@@ -123,3 +138,4 @@ public class TodosController(ApplicationDbContext dbContext) : Controller
         return RedirectToAction(nameof(Index));
     }
 }
+

@@ -17,7 +17,7 @@ namespace ToDoApi
 
             if (!app.Environment.IsDevelopment())
             {
-                app.UseExceptionHandler("/Home/Error");
+                app.UseExceptionHandler("/Todos/Error");
                 app.UseHsts();
             }
 
@@ -35,5 +35,6 @@ namespace ToDoApi
         }
     }
 }
+
 
 

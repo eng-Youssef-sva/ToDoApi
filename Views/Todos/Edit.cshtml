@@ -2,27 +2,30 @@
 @{
     ViewData["Title"] = "Edit Task";
 }
-<h1 class="mb-4">Edit task</h1>
-<div class="row"><div class="col-md-7 col-lg-6">
+<p class="text-primary fw-semibold mb-2">UPDATE TASK</p>
+<h1 class="mb-2">Edit task</h1>
+<p class="text-muted mb-4">Make changes or update its status.</p>
+<div class="row"><div class="col-md-8 col-lg-7">
+<div class="todo-form-card">
 <form asp-action="Edit" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
     <div class="mb-3">
-        <label asp-for="Title" class="form-label"></label>
+        <label asp-for="Title" class="form-label fw-semibold"></label>
         <input asp-for="Title" class="form-control" autofocus />
         <span asp-validation-for="Title" class="text-danger"></span>
     </div>
-    <div class="mb-3">
-        <label asp-for="Notes" class="form-label">Notes (optional)</label>
+    <div class="mb-4">
+        <label asp-for="Notes" class="form-label fw-semibold">Notes <span class="text-muted fw-normal">(optional)</span></label>
         <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Notes" class="text-danger"></span>
     </div>
     <div class="form-check mb-4">
         <input asp-for="IsCompleted" class="form-check-input" />
-        <label asp-for="IsCompleted" class="form-check-label">Completed</label>
+        <label asp-for="IsCompleted" class="form-check-label">Mark as completed</label>
     </div>
     <button type="submit" class="btn btn-primary">Save changes</button>
-    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    <a asp-action="Index" class="btn btn-light">Cancel</a>
 </form>
+</div>
 </div></div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }
-
