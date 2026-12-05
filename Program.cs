@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using ToDoApi.DataAccass;
+using ToDoApi.DataAccess;
 
 namespace ToDoApi
 {
@@ -35,6 +35,3 @@ namespace ToDoApi
         }
     }
 }
-
-
-

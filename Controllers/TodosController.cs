@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ToDoApi.DataAccass;
+using ToDoApi.DataAccess;
 using ToDoApi.Models;
 
 namespace ToDoApi.Controllers;
@@ -138,4 +138,3 @@ public class TodosController(ApplicationDbContext dbContext) : Controller
         return RedirectToAction(nameof(Index));
     }
 }
-

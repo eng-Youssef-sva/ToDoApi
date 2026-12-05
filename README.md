@@ -60,7 +60,7 @@ A clean, responsive task manager built with ASP.NET Core MVC and SQL Server. Add
 
 ```text
 Controllers/TodosController.cs   MVC actions for task CRUD
-DataAccass/                      Entity Framework Core database context
+DataAccess/                      Entity Framework Core database context
 Migrations/                      Database schema migrations
 Models/                          Task entity and form validation models
 Views/Todos/                     Razor pages for the ToDo experience

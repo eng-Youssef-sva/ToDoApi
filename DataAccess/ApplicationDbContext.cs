@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ToDoApi.Models;
 
-namespace ToDoApi.DataAccass
+namespace ToDoApi.DataAccess
 {
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
     {
